@@ -1,0 +1,16 @@
+context JsonGeneration /* Shallow context for RFC 8259 clause 10. conforming is the subset of JSON texts the grammar admits. Phase is machine state and is not a gUFO class. The language module does not import this file. */
+
+sets
+  JsonText /* Individuals of a JSON text. The class stays in the language module. */
+  Phase /* Generation phase. Not an OWL class. */
+
+constants
+  conforming /* Texts the grammar admits. */
+  pending
+  generated
+
+axioms
+  @conformingSubset conforming⊆JsonText /* The generate guard quantifies over this subset. */
+  @phases partition(Phase,{pending},{generated}) /* A text is not yet generated, or it has been generated. */
+
+end

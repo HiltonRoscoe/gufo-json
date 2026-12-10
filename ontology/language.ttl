@@ -1,0 +1,454 @@
+@prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix abnf: <https://hiltonroscoe.com/ns/gufo/abnf#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Reference rows, before any axiom. Modeled edition: RFC 8259, December 2017.
+# The spine imports gUFO and https://hiltonroscoe.com/ns/gufo/markup# only.
+# This module adds the language. It does not declare publication, formal
+# language, constraint, violation, amends, or alignsWith.
+#
+# T5, same construct, no owner axiom is false:
+#   BCP 14 (RFC 2119, March 1997, and RFC 8174, May 2017) is
+#   https://hiltonroscoe.com/ns/gufo/markup#requirement-levels. This module
+#   imports it and uses markup:IetfRfc, markup:RequirementLevel, and
+#   markup:hasRequirementLevel. It does not declare those again.
+#   RFC 5234, STD 68, January 2008, is https://hiltonroscoe.com/ns/gufo/abnf#language.
+#   This module imports it and types each JSON production as abnf:Rule.
+#   abnf:hasRule has domain abnf:AugmentedBnf. The JSON language is not that
+#   metalanguage, so this module does not use hasRule and does not subclass
+#   AugmentedBnf. json:hasGrammarRule relates this language to those rules.
+#   The match of a rule against a string is recorded. OWL 2 DL does not state
+#   that induction.
+#
+# T4, citation only, no classes of the cited document, no import:
+#   Standard ECMA-404, undated in the RFC bibliography. The memo says the
+#   grammar is meant to be the same grammar, that ECMA-404 allows practices
+#   this memo recommends avoiding, and that a difference should be fixed in
+#   both. There is no ECMA-404 ontology. json:ecma404 is a second host
+#   publication that defines the same language individual. It is not the
+#   modeled edition of this ontology.
+#   ECMA-262 Third Edition, December 1999, is informative. JSON is derived
+#   from JavaScript object literals and is not a JavaScript program.
+#   RFC 7159 (March 2014) and RFC 4627 (July 2006) are obsoleted editions.
+#   Bibliographic individuals are in ontology/references.ttl. That file
+#   imports the citation vocabulary. This reasoned module does not.
+#
+# Particular, then stereotype:
+#   abstract individual + gufo:AbstractIndividualType:
+#     Json, LiteralName, StructuralCharacter, and every constraint class.
+#   endurant + gufo:Kind, direct parent gufo:FunctionalComplex:
+#     JsonText, Array, String, Number, Literal, InsignificantWhitespace,
+#     StructuralToken.
+#   endurant + gufo:Kind, direct parent gufo:Collection:
+#     Object. Members play one role. Duplicate names make extensional
+#     identity unforced, so this is not gufo:FixedCollection.
+#   endurant + gufo:Kind, direct parent gufo:Relator:
+#     Member. It mediates the name occurrence and the value occurrence.
+#   endurant + gufo:Category:
+#     JsonValue. The five value kinds do not share one identity principle.
+
+<https://hiltonroscoe.com/ns/gufo/json#language> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/json#> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> ,
+                <https://hiltonroscoe.com/ns/gufo/abnf#language> ;
+    rdfs:label "JSON language"@en ;
+    rdfs:comment "Grammar, values, and conformance constraints of RFC 8259 that OWL 2 DL can state."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# The language
+# ---------------------------------------------------------------------------
+
+json:Json a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "JSON"@en ;
+    skos:definition "The text language whose values are objects, arrays, numbers, strings, and three literal names. The publication that states the language is a different individual."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. One language, defined by both host publications."@en ;
+    cov:clauseNumber "1" ;
+    owl:disjointWith abnf:Rule .
+
+json:jsonLanguage a json:Json ;
+    rdfs:label "the JSON language"@en ;
+    rdfs:comment "The one language this ontology models. RFC 8259 and ECMA-404 both define this individual."@en .
+
+json:hasGrammarRule a owl:ObjectProperty ;
+    rdfs:label "has grammar rule"@en ;
+    skos:definition "Relates the JSON language to a production of its grammar. The production is an ABNF rule. The language is not the ABNF metalanguage."@en ;
+    rdfs:domain json:Json ;
+    rdfs:range abnf:Rule ;
+    rdfs:comment "abnf:hasRule is not used. Its domain is abnf:AugmentedBnf, and that owner axiom is false of this language."@en .
+
+# ---------------------------------------------------------------------------
+# Texts and values
+# ---------------------------------------------------------------------------
+
+json:JsonText a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "JSON text"@en ;
+    skos:definition "One serialization of one value, with insignificant whitespace permitted before and after that value. The text is not the value."@en ;
+    rdfs:comment "Particular: endurant. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex. This edition admits any value, not only an object or an array. The text is a character serialization, not an octet sequence."@en ;
+    cov:clauseNumber "2" ;
+    owl:disjointWith json:JsonValue , json:Object .
+
+json:hasRootValue a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has root value"@en ;
+    skos:definition "Relates a JSON text to the one value it serializes."@en ;
+    rdfs:domain json:JsonText ;
+    rdfs:range json:JsonValue .
+
+json:JsonValue a owl:Class , gufo:Category ;
+    rdfs:subClassOf [ a owl:Class ;
+        owl:unionOf ( json:Object json:Array json:Number json:String json:Literal ) ] ;
+    rdfs:label "JSON value"@en ;
+    skos:definition "An object, an array, a number, a string, or a literal. These five do not share one principle of identity."@en ;
+    rdfs:comment "Particular: endurant. Stereotype: gufo:Category. A category over the five value kinds. Not itself a kind."@en ;
+    cov:clauseNumber "3" .
+
+json:Object a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Collection , json:JsonValue ;
+    rdfs:label "JSON object"@en ;
+    skos:definition "An unordered collection of name/value members. The syntax gives no significance to the order of those members."@en ;
+    rdfs:comment "Particular: endurant. Stereotype: gufo:Kind. Direct parent gufo:Collection. Not a fixed collection: the memo does not give objects an extensional identity when a name is repeated."@en ;
+    cov:clauseNumber "4" .
+
+json:hasMember a owl:ObjectProperty ;
+    rdfs:label "has member"@en ;
+    skos:definition "Relates an object to one of its name/value members."@en ;
+    rdfs:domain json:Object ;
+    rdfs:range json:Member .
+
+json:Member a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    rdfs:label "object member"@en ;
+    skos:definition "The relationship that pairs one name string with one value. The member is neither the name nor the value."@en ;
+    rdfs:comment "Particular: endurant. Stereotype: gufo:Kind. Direct parent gufo:Relator. The two mediated endurants are the name occurrence and the value occurrence."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty json:memberName ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass json:String ] ,
+        [ a owl:Restriction ;
+            owl:onProperty json:memberValue ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass json:JsonValue ] .
+
+json:memberName a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:mediates ;
+    rdfs:label "member name"@en ;
+    skos:definition "Relates a member to the string that is its name."@en ;
+    rdfs:domain json:Member ;
+    rdfs:range json:String .
+
+json:memberValue a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:mediates ;
+    rdfs:label "member value"@en ;
+    skos:definition "Relates a member to the value it pairs with the name."@en ;
+    rdfs:domain json:Member ;
+    rdfs:range json:JsonValue .
+
+json:Array a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex , json:JsonValue ;
+    rdfs:label "JSON array"@en ;
+    skos:definition "An ordered sequence of zero or more values. The values need not share a kind."@en ;
+    rdfs:comment "Particular: endurant. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex. Order of an unbounded sequence is not stated in OWL."@en ;
+    cov:clauseNumber "5" .
+
+json:hasElement a owl:ObjectProperty ;
+    rdfs:label "has element"@en ;
+    skos:definition "Relates an array to a value in it. The property does not state the position."@en ;
+    rdfs:domain json:Array ;
+    rdfs:range json:JsonValue .
+
+json:Number a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex , json:JsonValue ;
+    rdfs:label "JSON number"@en ;
+    skos:definition "A lexical base-10 token. An optional sign, an integer part that does not use a leading zero, an optional fraction, and an optional exponent. It is not an IEEE 754 value."@en ;
+    rdfs:comment "Particular: endurant. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex. Infinity and NaN are outside this class because they are not this token."@en ;
+    cov:clauseNumber "6" .
+
+json:String a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex , json:JsonValue ;
+    rdfs:label "JSON string"@en ;
+    skos:definition "A sequence of characters between quotation marks. Quotation mark, reverse solidus, and the controls from U+0000 through U+001F are written with escapes."@en ;
+    rdfs:comment "Particular: endurant. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex. The code-point intervals are a calculation and are recorded."@en ;
+    cov:clauseNumber "7" .
+
+json:Literal a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex , json:JsonValue ;
+    rdfs:label "JSON literal"@en ;
+    skos:definition "An occurrence of one of the three literal names."@en ;
+    rdfs:comment "Particular: endurant. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex."@en ;
+    cov:clauseNumber "3" .
+
+json:usesLiteralName a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "uses literal name"@en ;
+    skos:definition "Relates a literal occurrence to the one name it spells."@en ;
+    rdfs:domain json:Literal ;
+    rdfs:range json:LiteralName .
+
+json:LiteralName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:oneOf ( json:falseName json:nullName json:trueName ) ;
+    rdfs:label "literal name"@en ;
+    skos:definition "One of the three lowercase names false, null, and true. No other literal name is in the set."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The closed set is the lowercase requirement."@en ;
+    cov:clauseNumber "3" ;
+    owl:disjointWith json:Json , markup:NormativePublication .
+
+json:falseName a json:LiteralName ; rdfs:label "false"@en .
+json:nullName a json:LiteralName ; rdfs:label "null"@en .
+json:trueName a json:LiteralName ; rdfs:label "true"@en .
+
+json:InsignificantWhitespace a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "insignificant whitespace"@en ;
+    skos:definition "Space, tab, line feed, and carriage return, in any count including zero, where the grammar allows them before or after a structural token or a value. It is not a value."@en ;
+    rdfs:comment "Particular: endurant. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex."@en ;
+    cov:clauseNumber "2" ;
+    owl:disjointWith json:JsonValue .
+
+json:StructuralCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:oneOf ( json:beginArrayChar json:beginObjectChar json:endArrayChar
+                json:endObjectChar json:nameSeparatorChar json:valueSeparatorChar ) ;
+    rdfs:label "structural character"@en ;
+    skos:definition "One of the six characters that mark arrays, objects, names, and values."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "2" .
+
+json:beginArrayChar a json:StructuralCharacter ; rdfs:label "begin-array"@en .
+json:beginObjectChar a json:StructuralCharacter ; rdfs:label "begin-object"@en .
+json:endArrayChar a json:StructuralCharacter ; rdfs:label "end-array"@en .
+json:endObjectChar a json:StructuralCharacter ; rdfs:label "end-object"@en .
+json:nameSeparatorChar a json:StructuralCharacter ; rdfs:label "name-separator"@en .
+json:valueSeparatorChar a json:StructuralCharacter ; rdfs:label "value-separator"@en .
+
+json:StructuralToken a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "structural token"@en ;
+    skos:definition "An occurrence of one structural character, with insignificant whitespace permitted around it."@en ;
+    rdfs:comment "Particular: endurant. Stereotype: gufo:Kind. Direct parent gufo:FunctionalComplex."@en ;
+    cov:clauseNumber "2" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty json:usesCharacter ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass json:StructuralCharacter ] .
+
+json:usesCharacter a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "uses character"@en ;
+    skos:definition "Relates a structural token to the one structural character it spells."@en ;
+    rdfs:domain json:StructuralToken ;
+    rdfs:range json:StructuralCharacter .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( json:Object json:Array json:Number json:String json:Literal ) ] .
+
+# ---------------------------------------------------------------------------
+# Constraints
+# ---------------------------------------------------------------------------
+
+json:Bcp14Adoption a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "BCP 14 adoption"@en ;
+    skos:definition "This memo uses the five imported requirement levels for words in all capitals, and it does not declare a second set of levels."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "1.1" .
+
+json:LiteralCaseConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "literal case constraint"@en ;
+    skos:definition "The three literal names are lowercase, and no other literal name is admitted."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "3" .
+
+json:ValueFormConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "value form constraint"@en ;
+    skos:definition "A value is an object, an array, a number, a string, or one of the three literal names."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "3" .
+
+json:UniqueNamesRecommendation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "unique names recommendation"@en ;
+    skos:definition "Names inside one object should be unique. The memo does not choose what a receiver does when they are not."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The receiver behavior is recorded, not a second class."@en ;
+    cov:clauseNumber "4" .
+
+json:EscapeConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "escape constraint"@en ;
+    skos:definition "Quotation mark, reverse solidus, and the controls from U+0000 through U+001F are escaped inside a string. Other characters may be escaped."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The intervals themselves are recorded."@en ;
+    cov:clauseNumber "7" .
+
+json:ParserAcceptsGrammar a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "parser accepts the grammar"@en ;
+    skos:definition "A parser accepts every text that conforms to the grammar. The representation it produces is not part of this constraint."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Acceptance is a transition with one after-state. The other representation is not a class."@en ;
+    cov:clauseNumber "9" .
+
+json:GeneratorConforms a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "generator conforms"@en ;
+    skos:definition "A generator produces text that strictly conforms to the grammar."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Generation is a transition whose after-state is conforming text, not one specific text."@en ;
+    cov:clauseNumber "10" .
+
+# ---------------------------------------------------------------------------
+# Media type
+# ---------------------------------------------------------------------------
+
+json:applicationJson a gufo:AbstractIndividual ;
+    rdfs:label "application/json"@en ;
+    skos:definition "The media type for JSON text. The file extension is .json. The registration defines no parameters and does not use a charset parameter."@en ;
+    rdfs:comment "The type name, the extension, and the absence of a charset parameter. Original wording of the registration facts."@en ;
+    cov:clauseNumber "11" .
+
+# ---------------------------------------------------------------------------
+# Productions. Each is an abnf:Rule. The spelling is not copied.
+# ---------------------------------------------------------------------------
+
+json:ruleJsonText a abnf:Rule ;
+    rdfs:label "JSON-text"@en ;
+    skos:definition "The production of one value wrapped by insignificant whitespace."@en ;
+    cov:clauseNumber "2.p.JSON-text" .
+json:ruleBeginArray a abnf:Rule ;
+    rdfs:label "begin-array"@en ;
+    skos:definition "The production of a left square bracket with whitespace around it."@en ;
+    cov:clauseNumber "2.p.begin-array" .
+json:ruleBeginObject a abnf:Rule ;
+    rdfs:label "begin-object"@en ;
+    skos:definition "The production of a left curly bracket with whitespace around it."@en ;
+    cov:clauseNumber "2.p.begin-object" .
+json:ruleEndArray a abnf:Rule ;
+    rdfs:label "end-array"@en ;
+    skos:definition "The production of a right square bracket with whitespace around it."@en ;
+    cov:clauseNumber "2.p.end-array" .
+json:ruleEndObject a abnf:Rule ;
+    rdfs:label "end-object"@en ;
+    skos:definition "The production of a right curly bracket with whitespace around it."@en ;
+    cov:clauseNumber "2.p.end-object" .
+json:ruleNameSeparator a abnf:Rule ;
+    rdfs:label "name-separator"@en ;
+    skos:definition "The production of a colon with whitespace around it."@en ;
+    cov:clauseNumber "2.p.name-separator" .
+json:ruleValueSeparator a abnf:Rule ;
+    rdfs:label "value-separator"@en ;
+    skos:definition "The production of a comma with whitespace around it."@en ;
+    cov:clauseNumber "2.p.value-separator" .
+json:ruleWs a abnf:Rule ;
+    rdfs:label "ws"@en ;
+    skos:definition "The production of insignificant whitespace, including the empty run."@en ;
+    cov:clauseNumber "2.p.ws" .
+json:ruleValue a abnf:Rule ;
+    rdfs:label "value"@en ;
+    skos:definition "The production of a literal name, an object, an array, a number, or a string."@en ;
+    cov:clauseNumber "3.p.value" .
+json:ruleFalse a abnf:Rule ;
+    rdfs:label "false"@en ;
+    skos:definition "The production of the lowercase literal name false."@en ;
+    cov:clauseNumber "3.p.false" .
+json:ruleNull a abnf:Rule ;
+    rdfs:label "null"@en ;
+    skos:definition "The production of the lowercase literal name null."@en ;
+    cov:clauseNumber "3.p.null" .
+json:ruleTrue a abnf:Rule ;
+    rdfs:label "true"@en ;
+    skos:definition "The production of the lowercase literal name true."@en ;
+    cov:clauseNumber "3.p.true" .
+json:ruleObject a abnf:Rule ;
+    rdfs:label "object"@en ;
+    skos:definition "The production of an object: a begin-object, optional members separated by value-separator, and an end-object."@en ;
+    cov:clauseNumber "4.p.object" .
+json:ruleMember a abnf:Rule ;
+    rdfs:label "member"@en ;
+    skos:definition "The production of a member: a string, a name-separator, and a value."@en ;
+    cov:clauseNumber "4.p.member" .
+json:ruleArray a abnf:Rule ;
+    rdfs:label "array"@en ;
+    skos:definition "The production of an array: a begin-array, optional values separated by value-separator, and an end-array."@en ;
+    cov:clauseNumber "5.p.array" .
+json:ruleNumber a abnf:Rule ;
+    rdfs:label "number"@en ;
+    skos:definition "The production of a number: an optional minus, an integer part, an optional fraction, and an optional exponent."@en ;
+    cov:clauseNumber "6.p.number" .
+json:ruleDecimalPoint a abnf:Rule ;
+    rdfs:label "decimal-point"@en ;
+    skos:definition "The production of the decimal-point character."@en ;
+    cov:clauseNumber "6.p.decimal-point" .
+json:ruleDigit1To9 a abnf:Rule ;
+    rdfs:label "digit1-9"@en ;
+    skos:definition "The production of a digit from 1 through 9."@en ;
+    cov:clauseNumber "6.p.digit1-9" .
+json:ruleE a abnf:Rule ;
+    rdfs:label "e"@en ;
+    skos:definition "The production of the exponent letter in either case."@en ;
+    cov:clauseNumber "6.p.e" .
+json:ruleExp a abnf:Rule ;
+    rdfs:label "exp"@en ;
+    skos:definition "The production of an exponent: the exponent letter, an optional sign, and one or more digits."@en ;
+    cov:clauseNumber "6.p.exp" .
+json:ruleFrac a abnf:Rule ;
+    rdfs:label "frac"@en ;
+    skos:definition "The production of a fraction: a decimal point and one or more digits."@en ;
+    cov:clauseNumber "6.p.frac" .
+json:ruleInt a abnf:Rule ;
+    rdfs:label "int"@en ;
+    skos:definition "The production of an integer part: either zero, or a digit from 1 through 9 followed by digits."@en ;
+    cov:clauseNumber "6.p.int" .
+json:ruleMinus a abnf:Rule ;
+    rdfs:label "minus"@en ;
+    skos:definition "The production of the minus sign."@en ;
+    cov:clauseNumber "6.p.minus" .
+json:rulePlus a abnf:Rule ;
+    rdfs:label "plus"@en ;
+    skos:definition "The production of the plus sign."@en ;
+    cov:clauseNumber "6.p.plus" .
+json:ruleZero a abnf:Rule ;
+    rdfs:label "zero"@en ;
+    skos:definition "The production of the digit zero."@en ;
+    cov:clauseNumber "6.p.zero" .
+json:ruleString a abnf:Rule ;
+    rdfs:label "string"@en ;
+    skos:definition "The production of a string: a quotation mark, characters, and a quotation mark."@en ;
+    cov:clauseNumber "7.p.string" .
+json:ruleChar a abnf:Rule ;
+    rdfs:label "char"@en ;
+    skos:definition "The production of one string character, either unescaped or introduced by an escape."@en ;
+    cov:clauseNumber "7.p.char" .
+json:ruleEscape a abnf:Rule ;
+    rdfs:label "escape"@en ;
+    skos:definition "The production of the escape character, the reverse solidus."@en ;
+    cov:clauseNumber "7.p.escape" .
+json:ruleQuotationMark a abnf:Rule ;
+    rdfs:label "quotation-mark"@en ;
+    skos:definition "The production of the quotation mark character."@en ;
+    cov:clauseNumber "7.p.quotation-mark" .
+json:ruleUnescaped a abnf:Rule ;
+    rdfs:label "unescaped"@en ;
+    skos:definition "The production of a character the grammar admits without an escape."@en ;
+    cov:clauseNumber "7.p.unescaped" .
+
+json:jsonLanguage json:hasGrammarRule
+    json:ruleJsonText , json:ruleBeginArray , json:ruleBeginObject ,
+    json:ruleEndArray , json:ruleEndObject , json:ruleNameSeparator ,
+    json:ruleValueSeparator , json:ruleWs , json:ruleValue ,
+    json:ruleFalse , json:ruleNull , json:ruleTrue ,
+    json:ruleObject , json:ruleMember , json:ruleArray ,
+    json:ruleNumber , json:ruleDecimalPoint , json:ruleDigit1To9 ,
+    json:ruleE , json:ruleExp , json:ruleFrac , json:ruleInt ,
+    json:ruleMinus , json:rulePlus , json:ruleZero ,
+    json:ruleString , json:ruleChar , json:ruleEscape ,
+    json:ruleQuotationMark , json:ruleUnescaped .

@@ -1,0 +1,27 @@
+machine ParserAcceptance /* Abstract machine for RFC 8259 clause 9. accept takes a conforming JSON text. No event accepts a text outside conforming. The other representation a parser builds is not a variable of this machine. */
+
+sees JsonAcceptance
+
+variables
+  phase /* Whether a conforming text has been accepted. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event accept /* Accept a conforming text. Clause 9. A non-conforming text has no event. */
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈JsonText
+  @grd_conforming text∈conforming
+  then
+  @act_phase phase ≔ accepted
+  end
+
+end

@@ -1,0 +1,35 @@
+machine ParserAcceptance_flag /* Superposition refinement. phase is retained. tookText records that a text was accepted. The gluing invariant is phase = accepted exactly when tookText is TRUE. The conforming guard is unchanged. */
+
+refines ParserAcceptance
+
+sees JsonAcceptance
+
+variables
+  phase /* Retained from ParserAcceptance. */
+  tookText /* A conforming text was accepted. Not the parser's other representation. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_took tookText∈BOOL
+  @glue phase=accepted⇔tookText=TRUE /* Gluing invariant. Accepted is exactly a completed acceptance. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_took tookText ≔ FALSE
+  end
+
+  event accept /* Same conforming guard as the abstract event, and record the acceptance. */
+  refines accept
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈JsonText
+  @grd_conforming text∈conforming
+  then
+  @act_phase phase ≔ accepted
+  @act_took tookText ≔ TRUE
+  end
+
+end

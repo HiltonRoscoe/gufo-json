@@ -1,0 +1,330 @@
+@prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/json#clauses> a owl:Ontology ;
+    dc:title "JSON clause manifest"@en ;
+    rdfs:comment "Leaves of RFC 8259. Section numbers follow the pinned text. Production leaves use the section, then p, then the production name. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+json:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ; cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+
+json:Clause-1-1 a cov:Clause ;
+    cov:clauseNumber "1.1" ; cov:clauseTitle "Conventions Used in This Document"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "1.1 Conventions Used in This Document"@en .
+
+json:Clause-1-2 a cov:Clause ;
+    cov:clauseNumber "1.2" ; cov:clauseTitle "Specifications of JSON"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "1.2 Specifications of JSON"@en .
+
+json:Clause-1-3 a cov:Clause ;
+    cov:clauseNumber "1.3" ; cov:clauseTitle "Introduction to This Revision"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "1.3 Introduction to This Revision"@en .
+
+json:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ; cov:clauseTitle "JSON Grammar"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "2 JSON Grammar"@en .
+
+json:Clause-2-match a cov:Clause ;
+    cov:clauseNumber "2.match" ; cov:clauseTitle "Grammar match"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "2.match Grammar match"@en .
+
+json:Clause-2-p-JSON-text a cov:Clause ;
+    cov:clauseNumber "2.p.JSON-text" ; cov:clauseTitle "JSON-text"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "2.p.JSON-text JSON-text"@en .
+
+json:Clause-2-p-begin-array a cov:Clause ;
+    cov:clauseNumber "2.p.begin-array" ; cov:clauseTitle "begin-array"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "2.p.begin-array begin-array"@en .
+
+json:Clause-2-p-begin-object a cov:Clause ;
+    cov:clauseNumber "2.p.begin-object" ; cov:clauseTitle "begin-object"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "2.p.begin-object begin-object"@en .
+
+json:Clause-2-p-end-array a cov:Clause ;
+    cov:clauseNumber "2.p.end-array" ; cov:clauseTitle "end-array"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "2.p.end-array end-array"@en .
+
+json:Clause-2-p-end-object a cov:Clause ;
+    cov:clauseNumber "2.p.end-object" ; cov:clauseTitle "end-object"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "2.p.end-object end-object"@en .
+
+json:Clause-2-p-name-separator a cov:Clause ;
+    cov:clauseNumber "2.p.name-separator" ; cov:clauseTitle "name-separator"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "2.p.name-separator name-separator"@en .
+
+json:Clause-2-p-value-separator a cov:Clause ;
+    cov:clauseNumber "2.p.value-separator" ; cov:clauseTitle "value-separator"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "2.p.value-separator value-separator"@en .
+
+json:Clause-2-p-ws a cov:Clause ;
+    cov:clauseNumber "2.p.ws" ; cov:clauseTitle "ws"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "2.p.ws ws"@en .
+
+json:Clause-3-p-value a cov:Clause ;
+    cov:clauseNumber "3.p.value" ; cov:clauseTitle "value"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "3.p.value value"@en .
+
+json:Clause-3-p-false a cov:Clause ;
+    cov:clauseNumber "3.p.false" ; cov:clauseTitle "false"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "3.p.false false"@en .
+
+json:Clause-3-p-null a cov:Clause ;
+    cov:clauseNumber "3.p.null" ; cov:clauseTitle "null"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "3.p.null null"@en .
+
+json:Clause-3-p-true a cov:Clause ;
+    cov:clauseNumber "3.p.true" ; cov:clauseTitle "true"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "3.p.true true"@en .
+
+json:Clause-4-p-object a cov:Clause ;
+    cov:clauseNumber "4.p.object" ; cov:clauseTitle "object"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4.p.object object"@en .
+
+json:Clause-4-p-member a cov:Clause ;
+    cov:clauseNumber "4.p.member" ; cov:clauseTitle "member"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4.p.member member"@en .
+
+json:Clause-5-p-array a cov:Clause ;
+    cov:clauseNumber "5.p.array" ; cov:clauseTitle "array"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5.p.array array"@en .
+
+json:Clause-6-p-number a cov:Clause ;
+    cov:clauseNumber "6.p.number" ; cov:clauseTitle "number"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6.p.number number"@en .
+
+json:Clause-6-p-decimal-point a cov:Clause ;
+    cov:clauseNumber "6.p.decimal-point" ; cov:clauseTitle "decimal-point"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6.p.decimal-point decimal-point"@en .
+
+json:Clause-6-p-digit1-9 a cov:Clause ;
+    cov:clauseNumber "6.p.digit1-9" ; cov:clauseTitle "digit1-9"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6.p.digit1-9 digit1-9"@en .
+
+json:Clause-6-p-e a cov:Clause ;
+    cov:clauseNumber "6.p.e" ; cov:clauseTitle "e"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6.p.e e"@en .
+
+json:Clause-6-p-exp a cov:Clause ;
+    cov:clauseNumber "6.p.exp" ; cov:clauseTitle "exp"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6.p.exp exp"@en .
+
+json:Clause-6-p-frac a cov:Clause ;
+    cov:clauseNumber "6.p.frac" ; cov:clauseTitle "frac"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6.p.frac frac"@en .
+
+json:Clause-6-p-int a cov:Clause ;
+    cov:clauseNumber "6.p.int" ; cov:clauseTitle "int"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6.p.int int"@en .
+
+json:Clause-6-p-minus a cov:Clause ;
+    cov:clauseNumber "6.p.minus" ; cov:clauseTitle "minus"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6.p.minus minus"@en .
+
+json:Clause-6-p-plus a cov:Clause ;
+    cov:clauseNumber "6.p.plus" ; cov:clauseTitle "plus"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6.p.plus plus"@en .
+
+json:Clause-6-p-zero a cov:Clause ;
+    cov:clauseNumber "6.p.zero" ; cov:clauseTitle "zero"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6.p.zero zero"@en .
+
+json:Clause-7-p-string a cov:Clause ;
+    cov:clauseNumber "7.p.string" ; cov:clauseTitle "string"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "7.p.string string"@en .
+
+json:Clause-7-p-char a cov:Clause ;
+    cov:clauseNumber "7.p.char" ; cov:clauseTitle "char"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "7.p.char char"@en .
+
+json:Clause-7-p-escape a cov:Clause ;
+    cov:clauseNumber "7.p.escape" ; cov:clauseTitle "escape"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "7.p.escape escape"@en .
+
+json:Clause-7-p-quotation-mark a cov:Clause ;
+    cov:clauseNumber "7.p.quotation-mark" ; cov:clauseTitle "quotation-mark"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "7.p.quotation-mark quotation-mark"@en .
+
+json:Clause-7-p-unescaped a cov:Clause ;
+    cov:clauseNumber "7.p.unescaped" ; cov:clauseTitle "unescaped"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "7.p.unescaped unescaped"@en .
+
+json:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ; cov:clauseTitle "Values"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "3 Values"@en .
+
+json:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ; cov:clauseTitle "Objects"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4 Objects"@en .
+
+json:Clause-4-duplicate-names a cov:Clause ;
+    cov:clauseNumber "4.duplicate-names" ; cov:clauseTitle "Duplicate member names"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4.duplicate-names Duplicate member names"@en .
+
+json:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ; cov:clauseTitle "Arrays"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5 Arrays"@en .
+
+json:Clause-5-order a cov:Clause ;
+    cov:clauseNumber "5.order" ; cov:clauseTitle "Array order"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5.order Array order"@en .
+
+json:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ; cov:clauseTitle "Numbers"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6 Numbers"@en .
+
+json:Clause-6-ieee a cov:Clause ;
+    cov:clauseNumber "6.ieee" ; cov:clauseTitle "Number range and IEEE 754"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6.ieee Number range and IEEE 754"@en .
+
+json:Clause-6-limits a cov:Clause ;
+    cov:clauseNumber "6.limits" ; cov:clauseTitle "Implementation limits on numbers"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6.limits Implementation limits on numbers"@en .
+
+json:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ; cov:clauseTitle "Strings"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "7 Strings"@en .
+
+json:Clause-7-intervals a cov:Clause ;
+    cov:clauseNumber "7.intervals" ; cov:clauseTitle "Character-code intervals"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "7.intervals Character-code intervals"@en .
+
+json:Clause-8-1 a cov:Clause ;
+    cov:clauseNumber "8.1" ; cov:clauseTitle "Character Encoding"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "8.1 Character Encoding"@en .
+
+json:Clause-8-1-position a cov:Clause ;
+    cov:clauseNumber "8.1.position" ; cov:clauseTitle "Byte order mark position"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "8.1.position Byte order mark position"@en .
+
+json:Clause-8-1-parser-bom a cov:Clause ;
+    cov:clauseNumber "8.1.parser-bom" ; cov:clauseTitle "Parser handling of a byte order mark"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "8.1.parser-bom Parser handling of a byte order mark"@en .
+
+json:Clause-8-2 a cov:Clause ;
+    cov:clauseNumber "8.2" ; cov:clauseTitle "Unicode Characters"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "8.2 Unicode Characters"@en .
+
+json:Clause-8-3 a cov:Clause ;
+    cov:clauseNumber "8.3" ; cov:clauseTitle "String Comparison"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "8.3 String Comparison"@en .
+
+json:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ; cov:clauseTitle "Parsers"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "9 Parsers"@en .
+
+json:Clause-9-representation a cov:Clause ;
+    cov:clauseNumber "9.representation" ; cov:clauseTitle "Parser representation"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "9.representation Parser representation"@en .
+
+json:Clause-9-extensions a cov:Clause ;
+    cov:clauseNumber "9.extensions" ; cov:clauseTitle "Parser extensions"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "9.extensions Parser extensions"@en .
+
+json:Clause-9-limits a cov:Clause ;
+    cov:clauseNumber "9.limits" ; cov:clauseTitle "Parser limits"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "9.limits Parser limits"@en .
+
+json:Clause-10 a cov:Clause ;
+    cov:clauseNumber "10" ; cov:clauseTitle "Generators"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "10 Generators"@en .
+
+json:Clause-11 a cov:Clause ;
+    cov:clauseNumber "11" ; cov:clauseTitle "IANA Considerations"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "11 IANA Considerations"@en .
+
+json:Clause-12 a cov:Clause ;
+    cov:clauseNumber "12" ; cov:clauseTitle "Security Considerations"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "12 Security Considerations"@en .
+
+json:Clause-13 a cov:Clause ;
+    cov:clauseNumber "13" ; cov:clauseTitle "Examples"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "13 Examples"@en .
+
+json:Clause-14-1 a cov:Clause ;
+    cov:clauseNumber "14.1" ; cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "14.1 Normative References"@en .
+
+json:Clause-14-2 a cov:Clause ;
+    cov:clauseNumber "14.2" ; cov:clauseTitle "Informative References"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "14.2 Informative References"@en .
+
+json:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ; cov:clauseTitle "Appendix A. Changes from RFC 7159"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "A Appendix A. Changes from RFC 7159"@en .
+
+json:Clause-contributors a cov:Clause ;
+    cov:clauseNumber "contributors" ; cov:clauseTitle "Contributors"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "contributors Contributors"@en .
+
+json:Clause-author a cov:Clause ;
+    cov:clauseNumber "author" ; cov:clauseTitle "Author's Address"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "author Author's Address"@en .
+

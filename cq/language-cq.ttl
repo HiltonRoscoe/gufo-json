@@ -1,0 +1,109 @@
+@prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Executed with the foundational catalog. A negative is inconsistency or disjoint.
+<https://hiltonroscoe.com/ns/gufo/json#language-cq> a owl:Ontology ;
+    dc:title "JSON language competency questions"@en ;
+    rdfs:comment "Positive questions are entailments. Negatives are an asserted disjointness or an inconsistency probe."@en .
+
+json:cq-language-is-formal a cq:Question ;
+    cq:id "language-is-formal" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX json: <https://hiltonroscoe.com/ns/gufo/json#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { json:jsonLanguage a markup:FormalLanguage }
+        """ .
+
+json:cq-rfc-defines-language a cq:Question ;
+    cq:id "rfc-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX json: <https://hiltonroscoe.com/ns/gufo/json#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { json:rfc8259 markup:defines json:jsonLanguage }
+        """ .
+
+json:cq-ecma-defines-language a cq:Question ;
+    cq:id "ecma-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX json: <https://hiltonroscoe.com/ns/gufo/json#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { json:ecma404 markup:defines json:jsonLanguage }
+        """ .
+
+json:cq-literal-is-value a cq:Question ;
+    cq:id "literal-is-value" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX json: <https://hiltonroscoe.com/ns/gufo/json#>
+        ASK { json:sampleLiteral a json:JsonValue }
+        """ .
+
+json:cq-object-is-collection a cq:Question ;
+    cq:id "object-is-collection" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX json: <https://hiltonroscoe.com/ns/gufo/json#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { json:sampleObject a gufo:Collection }
+        """ .
+
+json:cq-member-mediates-name a cq:Question ;
+    cq:id "member-mediates-name" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX json: <https://hiltonroscoe.com/ns/gufo/json#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { json:sampleMember gufo:mediates json:sampleName }
+        """ .
+
+json:cq-text-not-value a cq:Question ;
+    cq:id "text-not-value" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left json:JsonText ;
+    cq:right json:JsonValue .
+
+json:cq-text-not-object a cq:Question ;
+    cq:id "text-not-object" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left json:JsonText ;
+    cq:right json:Object .
+
+json:cq-object-not-array a cq:Question ;
+    cq:id "object-not-array" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left json:Object ;
+    cq:right json:Array .
+
+json:cq-not-both-object-and-array a cq:Question ;
+    cq:id "not-both-object-and-array" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/json#object-array-probe> a owl:Ontology .
+        json:probeBoth a json:Object, json:Array .
+        """ .

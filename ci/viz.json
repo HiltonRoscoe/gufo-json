@@ -1,0 +1,8 @@
+{
+  "title": "JSON",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "language": "language.ttl",
+    "encoding": "encoding.ttl"
+  }
+}

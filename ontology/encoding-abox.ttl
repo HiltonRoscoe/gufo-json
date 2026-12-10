@@ -1,0 +1,25 @@
+@prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/json#encoding-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/json#encoding> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> ;
+    dc:title "JSON encoding examples"@en ;
+    rdfs:comment "One networked encoding of the sample text, and the two clause 8.1 levels."@en .
+
+json:sampleNetwork a json:NetworkUtf8Text ;
+    json:encodes json:sampleText ;
+    rdfs:label "sample networked text"@en .
+
+json:utf8Interchange a json:Utf8InterchangeConstraint ;
+    markup:hasRequirementLevel markup:mustLevel ;
+    rdfs:label "interchange uses UTF-8"@en .
+
+json:noAddedBom a json:NoAddedByteOrderMark ;
+    markup:hasRequirementLevel markup:mustNotLevel ;
+    rdfs:label "do not add a byte order mark"@en .

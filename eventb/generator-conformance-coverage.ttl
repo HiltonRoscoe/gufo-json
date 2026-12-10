@@ -1,0 +1,112 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+
+# Generation of a conforming JSON text. Not part of the reasoned ontology.
+# The language module does not import this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/json#generator-conformance-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "JSON generator-conformance Event-B coverage"@en ;
+    rdfs:comment "Clause 10. A generator produces text that conforms to the grammar. The development is eventb/generator-conformance/."@en .
+
+json:EventB-generated-text a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "context" ;
+    ebcov:subject json:JsonText ;
+    ebcov:rodinComponent "JsonGeneration.buc" ;
+    ebcov:rodinElement "JsonText" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#JsonText; class: Transition; claim: the text parameter is drawn from this set. Carrier set of the texts a generator may emit."@en ;
+    rdfs:label "generated text Event-B coverage"@en .
+
+json:EventB-generated-conforming a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "context" ;
+    ebcov:subject json:JsonText ;
+    ebcov:rodinComponent "JsonGeneration.buc" ;
+    ebcov:rodinElement "conforming" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#JsonText; class: Transition; claim: text∈conforming. Subset of texts the grammar admits."@en ;
+    rdfs:label "generator conforming subset"@en .
+
+json:EventB-generation-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "JsonGeneration.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or generated. Enumerated machine state. Not a gUFO class."@en ;
+    rdfs:label "generation phase Event-B coverage"@en .
+
+json:EventB-generate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "machine" ;
+    ebcov:subject json:JsonText ;
+    ebcov:rodinComponent "GenerateText.bum" ;
+    ebcov:rodinElement "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈JsonText" ;
+    ebcov:guard "text∈conforming" ;
+    ebcov:action "phase ≔ generated" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#JsonText; class: Transition; claim: phase=pending and text∈conforming, then phase ≔ generated. A generator emits a text only from the conforming subset. The result is not one specific text."@en ;
+    rdfs:label "generate Event-B coverage"@en .
+
+json:EventB-generate-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject json:JsonText ;
+    ebcov:rodinComponent "GenerateText_flag.bum" ;
+    ebcov:rodinElement "generate" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈JsonText" ;
+    ebcov:guard "text∈conforming" ;
+    ebcov:action "phase ≔ generated" ;
+    ebcov:action "wroteText ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#JsonText; class: Transition; claim: phase=pending and text∈conforming, then phase ≔ generated and wroteText ≔ TRUE. The concrete generation records that conforming text was written."@en ;
+    rdfs:label "generate refinement Event-B coverage"@en .
+
+json:EventB-generate-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject json:JsonText ;
+    ebcov:rodinComponent "GenerateText_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#JsonText; class: Transition; claim: phase=generated exactly when wroteText is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "generation gluing invariant"@en .
+
+json:EventB-wrote-text a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "GenerateText_flag.bum" ;
+    ebcov:rodinElement "wroteText" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: wroteText records a completed generation. The flag is machine state. It is not one specific text."@en ;
+    rdfs:label "wroteText flag Event-B coverage"@en .
+
+json:EventB-utf8-interchange a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject json:NetworkUtf8Text ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#NetworkUtf8Text; class: Shape; claim: interchange outside a closed ecosystem is well-formed UTF-8. Classification, kept in OWL. The encoding module declares the class."@en ;
+    rdfs:label "UTF-8 interchange left in OWL"@en .
+
+json:EventB-no-bom a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject json:NoAddedByteOrderMark ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#NoAddedByteOrderMark; class: Shape; claim: an implementation does not add a byte order mark. Classification, kept in OWL."@en ;
+    rdfs:label "byte order mark prohibition left in OWL"@en .
+
+json:EventB-parser-bom a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject json:NetworkUtf8Text ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#NetworkUtf8Text; class: Transition; claim: unresolved. A parser may ignore a byte order mark or treat it as an error. The memo does not choose one after-state."@en ;
+    rdfs:label "parser byte order mark left unresolved"@en .
+
+json:EventB-unpaired-surrogate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject json:String ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#String; class: Transition; claim: unresolved. An unpaired surrogate is allowed by the grammar and the memo says receiver behavior is unpredictable. No single after-state."@en ;
+    rdfs:label "unpaired surrogate left unresolved"@en .

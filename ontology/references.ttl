@@ -1,0 +1,71 @@
+@prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T4 citation records. citedEdition only. No modeledBy, so a different
+# modeled edition cannot be imported from this file. Not a reasoned module.
+# The spine does not import this file or the citation vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/json#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "JSON citations"@en ;
+    rdfs:comment "Bibliographic individuals for documents RFC 8259 names. Edition labels follow the RFC. ISO 10646 is not a reference of this memo."@en .
+
+json:rfc8259 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 8259, December 2017" ;
+    rdfs:label "RFC 8259"@en ;
+    rdfs:comment "The modeled publication. The language module types the same individual as the host specification."@en .
+
+json:ecma404 a markup:ReferencedPublication ;
+    cit:citedEdition "Standard ECMA-404" ;
+    rdfs:label "ECMA-404"@en ;
+    rdfs:comment "Cited without a date. The grammar is meant to be the same grammar. No ECMA-404 ontology is imported. The landing page is not pinned."@en .
+
+json:bcp14 a markup:ReferencedPublication ;
+    cit:citedEdition "BCP 14, RFC 2119 (March 1997) and RFC 8174 (May 2017)" ;
+    rdfs:label "BCP 14"@en ;
+    rdfs:comment "The pair the memo adopts. The levels are the imported requirement-levels vocabulary. This record names no second ontology."@en .
+
+json:rfc5234 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 5234, STD 68, January 2008" ;
+    rdfs:label "RFC 5234"@en ;
+    rdfs:comment "ABNF metalanguage. The language module imports https://hiltonroscoe.com/ns/gufo/abnf#language, which models this edition."@en .
+
+json:rfc3629 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 3629, STD 63, November 2003" ;
+    rdfs:label "RFC 3629"@en ;
+    rdfs:comment "UTF-8. The encoding module imports https://hiltonroscoe.com/ns/gufo/utf8#well-formedness, which models this edition."@en .
+
+json:ieee754 a markup:ReferencedPublication ;
+    cit:citedEdition "IEEE 754" ;
+    rdfs:label "IEEE 754"@en ;
+    rdfs:comment "Cited without a date. The memo does not require binary64. json:Number is the lexical token. No IEEE ontology is imported."@en .
+
+json:unicodeLatest a markup:ReferencedPublication ;
+    cit:citedEdition "The Unicode Standard, latest version" ;
+    rdfs:label "Unicode latest"@en ;
+    rdfs:comment "The RFC cites the latest-version URL, not a dated edition. gufo-unicode-core publishes no ontology. No Unicode class is declared."@en .
+
+json:rfc7159 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 7159, March 2014" ;
+    rdfs:label "RFC 7159"@en ;
+    rdfs:comment "Obsoleted edition. This memo already applies the differences. Not an amends link."@en .
+
+json:rfc4627 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 4627, July 2006" ;
+    rdfs:label "RFC 4627"@en ;
+    rdfs:comment "Earlier obsoleted edition. Not the modeled edition."@en .
+
+json:ecma262 a markup:ReferencedPublication ;
+    cit:citedEdition "ECMA-262, Third Edition, December 1999" ;
+    rdfs:label "ECMAScript third edition"@en ;
+    rdfs:comment "Informative. JSON is derived from JavaScript object literals and is not a JavaScript program. No JavaScript ontology is imported."@en .
+
+json:incorporatedErrata a markup:ReferencedPublication ;
+    cit:citedEdition "RFC errata 607, 3607, 3915, 4264, 4336, and 4388" ;
+    rdfs:label "incorporated errata"@en ;
+    rdfs:comment "The revision says these errata are already incorporated and that they state no extra grammar rule. No separate corrigendum individual."@en .

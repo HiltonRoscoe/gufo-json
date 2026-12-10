@@ -1,0 +1,80 @@
+@prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Reference rows, before any axiom.
+#
+# T5, narrowing, no owner axiom is false of json:NetworkUtf8Text:
+#   RFC 3629, STD 63, November 2003, is
+#   https://hiltonroscoe.com/ns/gufo/utf8#well-formedness. This module imports
+#   it. A JSON text exchanged outside a closed ecosystem is a well-formed
+#   UTF-8 sequence. json:JsonText is the character serialization
+#   (JSON-text = ws value ws). It is not an octet sequence, so it is not a
+#   subclass of utf8:WellFormedUtf8Sequence. That owner axiom would be false
+#   of the text. The narrowing is json:NetworkUtf8Text only.
+#   A bare byte order mark is the three-octet character U+FEFF, not a JSON
+#   text, so NetworkUtf8Text is disjoint with utf8:ByteOrderMark.
+#   This is a narrowing, not a different identity, so markup:alignsWith is
+#   not used.
+#
+# T4: "The Unicode Standard" at the latest-version URL is not a dated edition.
+#   gufo-unicode-core publishes no ontology. No Unicode scalar class is
+#   declared here. IEEE 754 is cited undated and is not a superclass of
+#   json:Number. Those records are in ontology/references.ttl.
+
+<https://hiltonroscoe.com/ns/gufo/json#encoding> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/json#language> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> ,
+                <https://hiltonroscoe.com/ns/gufo/utf8#well-formedness> ;
+    rdfs:label "JSON encoding"@en ;
+    rdfs:comment "UTF-8 interchange of JSON text. The character text stays in the language module."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+json:NetworkUtf8Text a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:WellFormedUtf8Sequence , gufo:AbstractIndividual ;
+    owl:disjointWith utf8:ByteOrderMark ;
+    rdfs:label "networked UTF-8 JSON text"@en ;
+    skos:definition "The octet sequence of a JSON text exchanged between systems that are not part of a closed ecosystem. It is well-formed UTF-8, and it is not a bare byte order mark."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. T5 narrowing of utf8:WellFormedUtf8Sequence. Not a kind of object. The first-octets check is not OWL."@en ;
+    cov:clauseNumber "8.1" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty json:encodes ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass json:JsonText ] .
+
+json:encodes a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "encodes"@en ;
+    skos:definition "Relates a networked UTF-8 sequence to the JSON text it serializes."@en ;
+    rdfs:domain json:NetworkUtf8Text ;
+    rdfs:range json:JsonText .
+
+json:ClosedEcosystemEncoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "closed-ecosystem encoding"@en ;
+    skos:definition "An encoding used inside a closed ecosystem. It is not required to be UTF-8, and it is not forbidden from being UTF-8."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a subclass of utf8:WellFormedUtf8Sequence, and not disjoint with it."@en ;
+    cov:clauseNumber "8.1" .
+
+json:Utf8InterchangeConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "UTF-8 interchange constraint"@en ;
+    skos:definition "JSON text exchanged outside a closed ecosystem is encoded as UTF-8."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "8.1" .
+
+json:NoAddedByteOrderMark a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "no added byte order mark"@en ;
+    skos:definition "An implementation does not add a byte order mark at the beginning of networked-transmitted JSON text."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Whether a parser ignores a mark or rejects it is not chosen by the memo."@en ;
+    cov:clauseNumber "8.1" .

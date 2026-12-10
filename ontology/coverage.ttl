@@ -1,0 +1,286 @@
+@prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/json#coverage> a owl:Ontology ;
+    dc:title "JSON clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+json:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ; cov:status "encoded" ; cov:addressedBy json:Json ;
+    rdfs:label "1 Introduction coverage"@en .
+
+json:Coverage-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.1" ; cov:status "encoded" ; cov:addressedBy json:Bcp14Adoption ;
+    rdfs:label "1.1 Conventions Used in This Document coverage"@en .
+
+json:Coverage-1-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.2" ; cov:status "encoded" ; cov:addressedBy json:rfc8259 ;
+    rdfs:label "1.2 Specifications of JSON coverage"@en .
+
+json:Coverage-1-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.3" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This revision names errata 607, 3607, 3915, 4264, 4336, and 4388 as already incorporated into this text. It states no grammar rule of its own." ;
+    rdfs:label "1.3 Introduction to This Revision coverage"@en .
+
+json:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ; cov:status "encoded" ; cov:addressedBy json:JsonText ;
+    rdfs:label "2 JSON Grammar coverage"@en .
+
+json:Coverage-2-match a cov:ClauseCoverage ;
+    cov:clauseNumber "2.match" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Whether a character sequence matches a production is an induction over the grammar. OWL 2 DL does not state that induction. Each production is an abnf:Rule individual related by json:hasGrammarRule. The JSON language is not an augmented BNF, so it does not use abnf:hasRule." ;
+    rdfs:label "2.match Grammar match coverage"@en .
+
+json:Coverage-2-p-JSON-text a cov:ClauseCoverage ;
+    cov:clauseNumber "2.p.JSON-text" ; cov:status "encoded" ; cov:addressedBy json:ruleJsonText ;
+    rdfs:label "2.p.JSON-text JSON-text coverage"@en .
+
+json:Coverage-2-p-begin-array a cov:ClauseCoverage ;
+    cov:clauseNumber "2.p.begin-array" ; cov:status "encoded" ; cov:addressedBy json:ruleBeginArray ;
+    rdfs:label "2.p.begin-array begin-array coverage"@en .
+
+json:Coverage-2-p-begin-object a cov:ClauseCoverage ;
+    cov:clauseNumber "2.p.begin-object" ; cov:status "encoded" ; cov:addressedBy json:ruleBeginObject ;
+    rdfs:label "2.p.begin-object begin-object coverage"@en .
+
+json:Coverage-2-p-end-array a cov:ClauseCoverage ;
+    cov:clauseNumber "2.p.end-array" ; cov:status "encoded" ; cov:addressedBy json:ruleEndArray ;
+    rdfs:label "2.p.end-array end-array coverage"@en .
+
+json:Coverage-2-p-end-object a cov:ClauseCoverage ;
+    cov:clauseNumber "2.p.end-object" ; cov:status "encoded" ; cov:addressedBy json:ruleEndObject ;
+    rdfs:label "2.p.end-object end-object coverage"@en .
+
+json:Coverage-2-p-name-separator a cov:ClauseCoverage ;
+    cov:clauseNumber "2.p.name-separator" ; cov:status "encoded" ; cov:addressedBy json:ruleNameSeparator ;
+    rdfs:label "2.p.name-separator name-separator coverage"@en .
+
+json:Coverage-2-p-value-separator a cov:ClauseCoverage ;
+    cov:clauseNumber "2.p.value-separator" ; cov:status "encoded" ; cov:addressedBy json:ruleValueSeparator ;
+    rdfs:label "2.p.value-separator value-separator coverage"@en .
+
+json:Coverage-2-p-ws a cov:ClauseCoverage ;
+    cov:clauseNumber "2.p.ws" ; cov:status "encoded" ; cov:addressedBy json:ruleWs ;
+    rdfs:label "2.p.ws ws coverage"@en .
+
+json:Coverage-3-p-value a cov:ClauseCoverage ;
+    cov:clauseNumber "3.p.value" ; cov:status "encoded" ; cov:addressedBy json:ruleValue ;
+    rdfs:label "3.p.value value coverage"@en .
+
+json:Coverage-3-p-false a cov:ClauseCoverage ;
+    cov:clauseNumber "3.p.false" ; cov:status "encoded" ; cov:addressedBy json:ruleFalse ;
+    rdfs:label "3.p.false false coverage"@en .
+
+json:Coverage-3-p-null a cov:ClauseCoverage ;
+    cov:clauseNumber "3.p.null" ; cov:status "encoded" ; cov:addressedBy json:ruleNull ;
+    rdfs:label "3.p.null null coverage"@en .
+
+json:Coverage-3-p-true a cov:ClauseCoverage ;
+    cov:clauseNumber "3.p.true" ; cov:status "encoded" ; cov:addressedBy json:ruleTrue ;
+    rdfs:label "3.p.true true coverage"@en .
+
+json:Coverage-4-p-object a cov:ClauseCoverage ;
+    cov:clauseNumber "4.p.object" ; cov:status "encoded" ; cov:addressedBy json:ruleObject ;
+    rdfs:label "4.p.object object coverage"@en .
+
+json:Coverage-4-p-member a cov:ClauseCoverage ;
+    cov:clauseNumber "4.p.member" ; cov:status "encoded" ; cov:addressedBy json:ruleMember ;
+    rdfs:label "4.p.member member coverage"@en .
+
+json:Coverage-5-p-array a cov:ClauseCoverage ;
+    cov:clauseNumber "5.p.array" ; cov:status "encoded" ; cov:addressedBy json:ruleArray ;
+    rdfs:label "5.p.array array coverage"@en .
+
+json:Coverage-6-p-number a cov:ClauseCoverage ;
+    cov:clauseNumber "6.p.number" ; cov:status "encoded" ; cov:addressedBy json:ruleNumber ;
+    rdfs:label "6.p.number number coverage"@en .
+
+json:Coverage-6-p-decimal-point a cov:ClauseCoverage ;
+    cov:clauseNumber "6.p.decimal-point" ; cov:status "encoded" ; cov:addressedBy json:ruleDecimalPoint ;
+    rdfs:label "6.p.decimal-point decimal-point coverage"@en .
+
+json:Coverage-6-p-digit1-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.p.digit1-9" ; cov:status "encoded" ; cov:addressedBy json:ruleDigit1To9 ;
+    rdfs:label "6.p.digit1-9 digit1-9 coverage"@en .
+
+json:Coverage-6-p-e a cov:ClauseCoverage ;
+    cov:clauseNumber "6.p.e" ; cov:status "encoded" ; cov:addressedBy json:ruleE ;
+    rdfs:label "6.p.e e coverage"@en .
+
+json:Coverage-6-p-exp a cov:ClauseCoverage ;
+    cov:clauseNumber "6.p.exp" ; cov:status "encoded" ; cov:addressedBy json:ruleExp ;
+    rdfs:label "6.p.exp exp coverage"@en .
+
+json:Coverage-6-p-frac a cov:ClauseCoverage ;
+    cov:clauseNumber "6.p.frac" ; cov:status "encoded" ; cov:addressedBy json:ruleFrac ;
+    rdfs:label "6.p.frac frac coverage"@en .
+
+json:Coverage-6-p-int a cov:ClauseCoverage ;
+    cov:clauseNumber "6.p.int" ; cov:status "encoded" ; cov:addressedBy json:ruleInt ;
+    rdfs:label "6.p.int int coverage"@en .
+
+json:Coverage-6-p-minus a cov:ClauseCoverage ;
+    cov:clauseNumber "6.p.minus" ; cov:status "encoded" ; cov:addressedBy json:ruleMinus ;
+    rdfs:label "6.p.minus minus coverage"@en .
+
+json:Coverage-6-p-plus a cov:ClauseCoverage ;
+    cov:clauseNumber "6.p.plus" ; cov:status "encoded" ; cov:addressedBy json:rulePlus ;
+    rdfs:label "6.p.plus plus coverage"@en .
+
+json:Coverage-6-p-zero a cov:ClauseCoverage ;
+    cov:clauseNumber "6.p.zero" ; cov:status "encoded" ; cov:addressedBy json:ruleZero ;
+    rdfs:label "6.p.zero zero coverage"@en .
+
+json:Coverage-7-p-string a cov:ClauseCoverage ;
+    cov:clauseNumber "7.p.string" ; cov:status "encoded" ; cov:addressedBy json:ruleString ;
+    rdfs:label "7.p.string string coverage"@en .
+
+json:Coverage-7-p-char a cov:ClauseCoverage ;
+    cov:clauseNumber "7.p.char" ; cov:status "encoded" ; cov:addressedBy json:ruleChar ;
+    rdfs:label "7.p.char char coverage"@en .
+
+json:Coverage-7-p-escape a cov:ClauseCoverage ;
+    cov:clauseNumber "7.p.escape" ; cov:status "encoded" ; cov:addressedBy json:ruleEscape ;
+    rdfs:label "7.p.escape escape coverage"@en .
+
+json:Coverage-7-p-quotation-mark a cov:ClauseCoverage ;
+    cov:clauseNumber "7.p.quotation-mark" ; cov:status "encoded" ; cov:addressedBy json:ruleQuotationMark ;
+    rdfs:label "7.p.quotation-mark quotation-mark coverage"@en .
+
+json:Coverage-7-p-unescaped a cov:ClauseCoverage ;
+    cov:clauseNumber "7.p.unescaped" ; cov:status "encoded" ; cov:addressedBy json:ruleUnescaped ;
+    rdfs:label "7.p.unescaped unescaped coverage"@en .
+
+json:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ; cov:status "encoded" ; cov:addressedBy json:JsonValue ;
+    rdfs:label "3 Values coverage"@en .
+
+json:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ; cov:status "encoded" ; cov:addressedBy json:Object ;
+    rdfs:label "4 Objects coverage"@en .
+
+json:Coverage-4-duplicate-names a cov:ClauseCoverage ;
+    cov:clauseNumber "4.duplicate-names" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "When a name is not unique, the memo lists three receiver behaviors and does not choose among them: using the last pair, failing, or reporting all pairs. No one of those is the class." ;
+    rdfs:label "4.duplicate-names Duplicate member names coverage"@en .
+
+json:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ; cov:status "encoded" ; cov:addressedBy json:Array ;
+    rdfs:label "5 Arrays coverage"@en .
+
+json:Coverage-5-order a cov:ClauseCoverage ;
+    cov:clauseNumber "5.order" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An array is an ordered sequence of values. OWL 2 DL does not state order of an unbounded sequence, and a SHACL list would only restate the grammar's induction. json:Array is the class and json:hasElement is the element relation." ;
+    rdfs:label "5.order Array order coverage"@en .
+
+json:Coverage-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6" ; cov:status "encoded" ; cov:addressedBy json:Number ;
+    rdfs:label "6 Numbers coverage"@en .
+
+json:Coverage-6-ieee a cov:ClauseCoverage ;
+    cov:clauseNumber "6.ieee" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The memo allows an implementation to set the range and precision of numbers and notes interoperability inside the closed interval from -(2^53)+1 to (2^53)-1. It does not require IEEE 754 binary64. json:Number is the lexical token. OWL 2 DL does not state that exponent." ;
+    rdfs:label "6.ieee Number range and IEEE 754 coverage"@en .
+
+json:Coverage-6-limits a cov:ClauseCoverage ;
+    cov:clauseNumber "6.limits" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation may limit the range and precision of numbers. The memo states no single numeric bound, so this leaf is not a numeric limit of the edition." ;
+    rdfs:label "6.limits Implementation limits on numbers coverage"@en .
+
+json:Coverage-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "7" ; cov:status "encoded" ; cov:addressedBy json:EscapeConstraint ;
+    rdfs:label "7 Strings coverage"@en .
+
+json:Coverage-7-intervals a cov:ClauseCoverage ;
+    cov:clauseNumber "7.intervals" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The unescaped range, the controls U+0000 through U+001F, and the hex-digit escapes are a character-code calculation. OWL 2 DL does not state that calculation. The characters that must be escaped are json:EscapeConstraint." ;
+    rdfs:label "7.intervals Character-code intervals coverage"@en .
+
+json:Coverage-8-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.1" ; cov:status "encoded" ; cov:addressedBy json:Utf8InterchangeConstraint ;
+    rdfs:label "8.1 Character Encoding coverage"@en .
+
+json:Coverage-8-1-position a cov:ClauseCoverage ;
+    cov:clauseNumber "8.1.position" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The prohibition on a byte order mark is about the first octets of a transmission. OWL 2 DL does not state sequence position. json:NoAddedByteOrderMark is the prohibition, and json:NetworkUtf8Text is disjoint with the three-octet byte order mark." ;
+    rdfs:label "8.1.position Byte order mark position coverage"@en .
+
+json:Coverage-8-1-parser-bom a cov:ClauseCoverage ;
+    cov:clauseNumber "8.1.parser-bom" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A parser may ignore a byte order mark or treat it as an error. The memo does not choose. The class of networked UTF-8 text stays disjoint with a bare byte order mark." ;
+    rdfs:label "8.1.parser-bom Parser handling of a byte order mark coverage"@en .
+
+json:Coverage-8-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The grammar admits an unpaired surrogate such as the escape of U+DEAD. The memo says how a receiver handles that string is unpredictable and does not pick one behavior. This ontology does not declare a Unicode scalar class. gufo-unicode-core publishes no ontology to import." ;
+    rdfs:label "8.2 Unicode Characters coverage"@en .
+
+json:Coverage-8-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.3" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Comparing strings by Unicode code unit is an interoperability practice the memo does not require. This ontology does not define string equality." ;
+    rdfs:label "8.3 String Comparison coverage"@en .
+
+json:Coverage-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "9" ; cov:status "encoded" ; cov:addressedBy json:ParserAcceptsGrammar ;
+    rdfs:label "9 Parsers coverage"@en .
+
+json:Coverage-9-representation a cov:ClauseCoverage ;
+    cov:clauseNumber "9.representation" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A parser transforms a conforming text into another representation. The memo does not name that representation, so it is not a class. Acceptance itself is the transition whose after-state is the accepted phase." ;
+    rdfs:label "9.representation Parser representation coverage"@en .
+
+json:Coverage-9-extensions a cov:ClauseCoverage ;
+    cov:clauseNumber "9.extensions" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A parser may accept forms that are not JSON. The memo does not list those forms." ;
+    rdfs:label "9.extensions Parser extensions coverage"@en .
+
+json:Coverage-9-limits a cov:ClauseCoverage ;
+    cov:clauseNumber "9.limits" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A parser may limit the size of texts, the maximum depth, the range and precision of numbers, and the length of strings. The memo states no single bound." ;
+    rdfs:label "9.limits Parser limits coverage"@en .
+
+json:Coverage-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "10" ; cov:status "encoded" ; cov:addressedBy json:GeneratorConforms ;
+    rdfs:label "10 Generators coverage"@en .
+
+json:Coverage-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "11" ; cov:status "encoded" ; cov:addressedBy json:applicationJson ;
+    rdfs:label "11 IANA Considerations coverage"@en .
+
+json:Coverage-12 a cov:ClauseCoverage ;
+    cov:clauseNumber "12" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The security discussion warns against passing a JSON text to JavaScript eval. JSON excludes assignment and invocation. U+2028 and U+2029 are legal in a JSON string and are not legal in JavaScript. No JavaScript ontology is imported." ;
+    rdfs:label "12 Security Considerations coverage"@en .
+
+json:Coverage-13 a cov:ClauseCoverage ;
+    cov:clauseNumber "13" ; cov:status "encoded" ; cov:addressedBy json:sampleObject ;
+    rdfs:label "13 Examples coverage"@en .
+
+json:Coverage-14-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The normative bibliography is the citation module and the imports of BCP 14, RFC 5234, and RFC 3629. ISO 10646 is not a reference of this memo. No second ontology is declared for ECMA-404, IEEE 754, or the Unicode latest version." ;
+    rdfs:label "14.1 Normative References coverage"@en .
+
+json:Coverage-14-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "14.2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The bibliography records ECMA-262 Third Edition, December 1999, RFC 7159, and RFC 4627. None of those is the modeled edition." ;
+    rdfs:label "14.2 Informative References coverage"@en .
+
+json:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix A lists editorial differences from RFC 7159 that this text already applies. It states no additional grammar rule." ;
+    rdfs:label "A Appendix A. Changes from RFC 7159 coverage"@en .
+
+json:Coverage-contributors a cov:ClauseCoverage ;
+    cov:clauseNumber "contributors" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The contributors section names people. It states no grammar rule." ;
+    rdfs:label "contributors Contributors coverage"@en .
+
+json:Coverage-author a cov:ClauseCoverage ;
+    cov:clauseNumber "author" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The author's address names a person and a contact. It states no grammar rule." ;
+    rdfs:label "author Author's Address coverage"@en .
+

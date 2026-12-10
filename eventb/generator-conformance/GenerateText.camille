@@ -1,0 +1,27 @@
+machine GenerateText /* Abstract machine for RFC 8259 clause 10. generate emits a conforming text. The after-state is the generated phase, not one specific text. */
+
+sees JsonGeneration
+
+variables
+  phase /* Whether a conforming text has been generated. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event generate /* Generate a conforming text. Clause 10. */
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈JsonText
+  @grd_conforming text∈conforming
+  then
+  @act_phase phase ≔ generated
+  end
+
+end
