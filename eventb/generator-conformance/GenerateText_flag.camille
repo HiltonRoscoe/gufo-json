@@ -1,0 +1,35 @@
+machine GenerateText_flag /* Superposition refinement. phase is retained. wroteText records that conforming text was generated. The gluing invariant is phase = generated exactly when wroteText is TRUE. */
+
+refines GenerateText
+
+sees JsonGeneration
+
+variables
+  phase /* Retained from GenerateText. */
+  wroteText /* Conforming text was generated. Not one specific text. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_wrote wroteText∈BOOL
+  @glue phase=generated⇔wroteText=TRUE /* Gluing invariant. Generated is exactly a completed generation. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_wrote wroteText ≔ FALSE
+  end
+
+  event generate /* Same conforming guard as the abstract event, and record the generation. */
+  refines generate
+  any text
+  where
+  @grd_phase phase=pending
+  @grd_text text∈JsonText
+  @grd_conforming text∈conforming
+  then
+  @act_phase phase ≔ generated
+  @act_wrote wroteText ≔ TRUE
+  end
+
+end

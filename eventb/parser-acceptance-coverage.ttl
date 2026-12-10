@@ -1,0 +1,120 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+
+# Acceptance of a conforming JSON text. Not part of the reasoned ontology.
+# The language module does not import this document or the vocabulary.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage#.
+
+<https://hiltonroscoe.com/ns/gufo/json#parser-acceptance-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "JSON parser-acceptance Event-B coverage"@en ;
+    rdfs:comment "Clause 9. A parser accepts every conforming text. The development is eventb/parser-acceptance/."@en .
+
+json:EventB-json-text a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "context" ;
+    ebcov:subject json:JsonText ;
+    ebcov:rodinComponent "JsonAcceptance.buc" ;
+    ebcov:rodinElement "JsonText" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#JsonText; class: Transition; claim: the text parameter is drawn from this set. Carrier set of the JSON texts a parser is offered."@en ;
+    rdfs:label "JSON text Event-B coverage"@en .
+
+json:EventB-conforming a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "context" ;
+    ebcov:subject json:JsonText ;
+    ebcov:rodinComponent "JsonAcceptance.buc" ;
+    ebcov:rodinElement "conforming" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#JsonText; class: Transition; claim: text∈conforming. Subset of texts the grammar admits. The grammar match stays recorded in the clause registry."@en ;
+    rdfs:label "conforming subset Event-B coverage"@en .
+
+json:EventB-acceptance-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "JsonAcceptance.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or accepted. Enumerated machine state. Not a gUFO class."@en ;
+    rdfs:label "acceptance phase Event-B coverage"@en .
+
+json:EventB-accept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "machine" ;
+    ebcov:subject json:JsonText ;
+    ebcov:rodinComponent "ParserAcceptance.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈JsonText" ;
+    ebcov:guard "text∈conforming" ;
+    ebcov:action "phase ≔ accepted" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#JsonText; class: Transition; claim: phase=pending and text∈conforming, then phase ≔ accepted. A parser accepts a text only while it conforms. A non-conforming text has no accepting event."@en ;
+    rdfs:label "accept Event-B coverage"@en .
+
+json:EventB-accept-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "refinement" ;
+    ebcov:subject json:JsonText ;
+    ebcov:rodinComponent "ParserAcceptance_flag.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:refines "accept" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "text∈JsonText" ;
+    ebcov:guard "text∈conforming" ;
+    ebcov:action "phase ≔ accepted" ;
+    ebcov:action "tookText ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#JsonText; class: Transition; claim: phase=pending and text∈conforming, then phase ≔ accepted and tookText ≔ TRUE. The concrete acceptance records that a text was taken. The conforming guard is not weakened."@en ;
+    rdfs:label "accept refinement Event-B coverage"@en .
+
+json:EventB-accept-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "refinement" ;
+    ebcov:subject json:JsonText ;
+    ebcov:rodinComponent "ParserAcceptance_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#JsonText; class: Transition; claim: phase=accepted exactly when tookText is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "acceptance gluing invariant"@en .
+
+json:EventB-took-text a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ParserAcceptance_flag.bum" ;
+    ebcov:rodinElement "tookText" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: tookText records a completed acceptance. The flag is machine state. It is not the parser's other representation."@en ;
+    rdfs:label "tookText flag Event-B coverage"@en .
+
+json:EventB-representation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "recorded" ;
+    ebcov:subject json:JsonText ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: unresolved. A parser transforms a conforming text into another representation. The memo does not name that representation, so there is no single after-state to assign."@en ;
+    rdfs:label "parser representation left unresolved"@en .
+
+json:EventB-extensions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "recorded" ;
+    ebcov:subject json:JsonText ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: unresolved. A parser may accept forms that are not JSON. The memo does not list those forms, so the after-state is not a single class."@en ;
+    rdfs:label "parser extensions left unresolved"@en .
+
+json:EventB-value-forms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject json:JsonValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#JsonValue; class: Shape; claim: a value is one of the five kinds. Classification, kept in OWL."@en ;
+    rdfs:label "value forms left in OWL"@en .
+
+json:EventB-literal-names a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject json:LiteralName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#LiteralName; class: Shape; claim: the three lowercase names are a closed set. Classification, kept in OWL."@en ;
+    rdfs:label "literal names left in OWL"@en .
+
+json:EventB-duplicate-names a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject json:Object ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/json#Object; class: Transition; claim: unresolved. When a name is repeated the memo lists three receiver behaviors and does not choose one after-state."@en ;
+    rdfs:label "duplicate names left unresolved"@en .

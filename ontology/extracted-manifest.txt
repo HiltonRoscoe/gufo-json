@@ -1,0 +1,36 @@
+FILE references/rfc8259.txt
+SECTIONS
+1		Introduction
+1.1	1	Conventions Used in This Document
+1.2	1	Specifications of JSON
+1.3	1	Introduction to This Revision
+2		JSON Grammar
+3		Values
+4		Objects
+5		Arrays
+6		Numbers
+7		Strings
+8		String and Character Issues
+8.1	8	Character Encoding
+8.2	8	Unicode Characters
+8.3	8	String Comparison
+9		Parsers
+10		Generators
+11		IANA Considerations
+12		Security Considerations
+13		Examples
+14		References
+14.1	14	Normative References
+14.2	14	Informative References
+PRODUCTIONS
+PROVISIONS
+1.1	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals, as shown here.
+3	MUST	A JSON value MUST be an object, array, number, or string, or one of the following three literal names: false null true The literal names MUST be lowercase.
+4	SHOULD	The names within an object SHOULD be unique.
+7	MUST	All Unicode characters may be placed within the quotation marks, except for the characters that MUST be escaped: quotation mark, reverse solidus, and the control characters (U+0000 through U+001F).
+8.1	MUST	JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8 [RFC3629].
+8.1	MUST NOT	Implementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text.
+8.1	MAY	In the interests of interoperability, implementations that parse JSON texts MAY ignore the presence of a byte order mark rather than treating it as an error.
+9	MUST	A JSON parser MUST accept all texts that conform to the JSON grammar.
+9	MAY	A JSON parser MAY accept non-JSON forms or extensions.
+10	MUST	The resulting text MUST strictly conform to the JSON grammar.

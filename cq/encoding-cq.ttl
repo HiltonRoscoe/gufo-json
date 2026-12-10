@@ -1,0 +1,40 @@
+@prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/json#encoding-cq> a owl:Ontology ;
+    dc:title "JSON encoding competency questions"@en ;
+    rdfs:comment "The networked encoding is well-formed UTF-8 and is not a byte order mark."@en .
+
+json:cq-network-is-utf8 a cq:Question ;
+    cq:id "network-is-utf8" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX json: <https://hiltonroscoe.com/ns/gufo/json#>
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        ASK { json:sampleNetwork a utf8:WellFormedUtf8Sequence }
+        """ .
+
+json:cq-network-not-bom a cq:Question ;
+    cq:id "network-not-bom" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left json:NetworkUtf8Text ;
+    cq:right utf8:ByteOrderMark .
+
+json:cq-not-both-network-and-bom a cq:Question ;
+    cq:id "not-both-network-and-bom" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+        @prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/json#network-bom-probe> a owl:Ontology .
+        json:probeNetwork a json:NetworkUtf8Text, utf8:ByteOrderMark .
+        """ .

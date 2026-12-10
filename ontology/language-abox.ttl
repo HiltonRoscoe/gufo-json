@@ -1,0 +1,72 @@
+@prefix json: <https://hiltonroscoe.com/ns/gufo/json#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/json#language-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/json#language> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> ;
+    dc:title "JSON language examples"@en ;
+    rdfs:comment "Host publications, one object, and the requirement-level individuals. Not a copy of the RFC examples."@en .
+
+json:rfc8259 a markup:IetfRfc , markup:HostSpecification ;
+    markup:defines json:jsonLanguage ;
+    rdfs:label "RFC 8259"@en ;
+    rdfs:comment "The modeled publication. December 2017. It obsoletes RFC 7159. No separate corrigendum is in force."@en ;
+    cov:clauseNumber "1.2" .
+
+json:ecma404 a markup:InternationalStandard , markup:HostSpecification , markup:ReferencedPublication ;
+    markup:defines json:jsonLanguage ;
+    rdfs:label "ECMA-404"@en ;
+    rdfs:comment "The other host of the same grammar. The RFC cites it without a date. It is not an IETF RFC."@en ;
+    cov:clauseNumber "1.2" .
+
+json:bcp14Adoption a json:Bcp14Adoption ;
+    rdfs:label "this memo's BCP 14 adoption"@en .
+json:literalCase a json:LiteralCaseConstraint ;
+    markup:hasRequirementLevel markup:mustLevel ;
+    rdfs:label "literal names are lowercase"@en .
+json:valueForm a json:ValueFormConstraint ;
+    markup:hasRequirementLevel markup:mustLevel ;
+    rdfs:label "a value has one of the five forms"@en .
+json:uniqueNames a json:UniqueNamesRecommendation ;
+    markup:hasRequirementLevel markup:shouldLevel ;
+    rdfs:label "names in one object should be unique"@en .
+json:escapeRule a json:EscapeConstraint ;
+    markup:hasRequirementLevel markup:mustLevel ;
+    rdfs:label "required escapes"@en .
+json:parserAccepts a json:ParserAcceptsGrammar ;
+    markup:hasRequirementLevel markup:mustLevel ;
+    rdfs:label "a parser accepts conforming text"@en .
+json:generatorConforms a json:GeneratorConforms ;
+    markup:hasRequirementLevel markup:mustLevel ;
+    rdfs:label "a generator conforms"@en .
+
+# An original illustration: an object with one member, not the RFC samples.
+json:sampleName a json:String ;
+    rdfs:label "sample name"@en .
+json:sampleNumber a json:Number ;
+    rdfs:label "sample number"@en .
+json:sampleMember a json:Member ;
+    json:memberName json:sampleName ;
+    json:memberValue json:sampleNumber ;
+    gufo:mediates json:sampleName , json:sampleNumber ;
+    rdfs:label "sample member"@en .
+json:sampleObject a json:Object ;
+    json:hasMember json:sampleMember ;
+    rdfs:label "sample object"@en ;
+    cov:clauseNumber "13" .
+json:sampleArray a json:Array ;
+    json:hasElement json:sampleNumber ;
+    rdfs:label "sample array"@en .
+json:sampleLiteral a json:Literal ;
+    json:usesLiteralName json:trueName ;
+    rdfs:label "sample literal"@en .
+json:sampleText a json:JsonText ;
+    json:hasRootValue json:sampleObject ;
+    rdfs:label "sample text"@en .
